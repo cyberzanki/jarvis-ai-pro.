@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>JARVIS AI Pro</title>
+<meta name="description" content="JARVIS AI Pro: an Arabic and English voice assistant for Android. Support, privacy and account deletion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column; Arabic first (right to left), English below; numbered steps because the order matters. */
+:root {
+  --bg: #f6f8fb; --surface: #ffffff; --fg: #142033; --muted: #55637a; --line: #dbe2ec;
+  --accent: #0b7fa6; --accent-soft: #e3f3f8; --warn: #9a5b00; --warn-soft: #fdf1dc;
+  --ar: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --en: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b1220; --surface: #111a2b; --fg: #e6edf7; --muted: #9aa8bf; --line: #223049;
+  --accent: #4cc3e8; --accent-soft: #12283a; --warn: #f0b45a; --warn-soft: #2b2112; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0b1220; --surface: #111a2b; --fg: #e6edf7; --muted: #9aa8bf; --line: #223049;
+  --accent: #4cc3e8; --accent-soft: #12283a; --warn: #f0b45a; --warn-soft: #2b2112; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font: 16px/1.75 var(--en); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px }
+.wrap { max-width: 760px; margin: 0 auto }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 28px 20px; border-bottom: 1px solid var(--line) }
+.brand { display: flex; align-items: center; gap: 12px }
+.mark { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 40%, var(--accent) 0 18%, transparent 19%), radial-gradient(circle at 65% 40%, var(--accent) 0 18%, transparent 19%), #0d1626; border: 2px solid var(--accent) }
+.brand b { display: block; font-size: 17px; letter-spacing: .02em }
+.brand span { color: var(--muted); font-size: 13px }
+nav { display: flex; gap: 8px }
+nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: 14px; background: var(--surface) }
+nav a:focus-visible, .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+section { padding-block: 32px 8px }
+section[dir="rtl"] { font-family: var(--ar) }
+h1 { font-size: 30px; line-height: 1.25; margin: 0 0 6px; text-wrap: balance }
+h2 { font-size: 19px; margin: 30px 0 8px; text-wrap: balance }
+p, li { max-width: 68ch }
+.meta { color: var(--muted); font-size: 14px; margin: 0 0 18px }
+ol.steps { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; counter-reset: s }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; max-width: none }
+ol.steps li::before { content: counter(s); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-family: var(--en) }
+ol.steps li > span { min-width: 0 }
+ul { padding-inline-start: 22px; margin: 8px 0 }
+li { margin-block: 6px }
+.warn { background: var(--warn-soft); color: var(--fg); border-inline-start: 4px solid var(--warn); border-radius: 8px; padding: 12px 16px; margin: 16px 0 }
+.warn b { color: var(--warn) }
+.email { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; direction: ltr }
+.email code { font-family: var(--mono); font-size: 15px; user-select: all }
+.copy { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 8px; padding: 3px 10px; cursor: pointer }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 12px 0 }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; min-width: 0 }
+.box h3 { margin: 0 0 4px; font-size: 15px }
+.box ul { margin: 0 }
+hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0 0 }
+@media (max-width: 480px) { h1 { font-size: 25px } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="mark" aria-hidden="true"></div><div><b>JARVIS AI Pro</b><span>Naif Alzanki · Kuwait</span></div></div>
+  <nav aria-label="Language"><a href="#ar">العربية</a><a href="#en">English</a></nav>
+</header>
+<section id="ar" dir="rtl" lang="ar">
+  <h1>JARVIS AI Pro</h1>
+  <p class="meta">مساعد شخصي بالصوت والكتابة لأندرويد، بالعربي والإنجليزي · com.naif.jarvisai</p>
+  <p>جارفس يرد على أسئلتك، ويتكلم بالصوت، ويتذكر الي تطلب منه يتذكره، وينفذ أوامر على تلفونك بموافقتك: منبه ومؤقت وتقويم واتصال ورسائل، وقراءة الشاشة، والكاميرا المباشرة، والمهارات، وخوادم MCP.</p>
+  <h2>الباقات</h2>
+  <div class="cols">
+    <div class="box"><h3>مجاني</h3><ul><li>رسائل يومية محدودة</li><li>الذاكرة والملفات</li></ul></div>
+    <div class="box"><h3>Plus و Pro</h3><ul><li>رسائل أكثر ونماذج أقوى</li><li>المهارات والروتينات والكاميرا والصوت بدون إنترنت</li></ul></div>
+  </div>
+  <p>الاشتراك يتم عن طريق Google Play ويتجدد شهرياً. تقدر تلغيه في أي وقت من Google Play، ويبقى شغال لين نهاية الفترة المدفوعة.</p>
+  <h2>الدعم</h2>
+  <p>لأي مشكلة أو سؤال أو اقتراح، راسلنا:</p>
+  <p class="email"><code>nk.pro.ai@gmail.com</code><button class="copy" type="button" data-copy="nk.pro.ai@gmail.com">نسخ</button></p>
+  <p>اذكر في الرسالة نوع جوالك، ورقم الإصدار من «الإعدادات ← حول»، ووصف المشكلة. نرد خلال 3 أيام عمل.</p>
+  <h2>إدارة الاشتراك</h2>
+  <ol class="steps">
+    <li><span>افتح متجر Google Play واضغط صورتك.</span></li>
+    <li><span>اختر «الدفعات والاشتراكات» ← «الاشتراكات».</span></li>
+    <li><span>اختر JARVIS AI Pro، وبعدها «إلغاء الاشتراك» أو «تغيير».</span></li>
+  </ol>
+  <h2>صفحات مهمة</h2>
+  <ul><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="delete-account.html">حذف الحساب والبيانات</a></li></ul>
+</section>
+<hr>
+<section id="en" dir="ltr" lang="en">
+  <h1>JARVIS AI Pro</h1>
+  <p class="meta">A voice and chat assistant for Android, in Arabic and English · com.naif.jarvisai</p>
+  <p>JARVIS answers your questions, talks back, remembers what you ask it to, and acts on your phone with your approval: alarms, timers, calendar, calls and messages, reading the screen, the live camera, skills and MCP servers.</p>
+  <h2>Plans</h2>
+  <div class="cols">
+    <div class="box"><h3>Free</h3><ul><li>A limited number of messages a day</li><li>Memory and files</li></ul></div>
+    <div class="box"><h3>Plus and Pro</h3><ul><li>More messages and stronger models</li><li>Skills, routines, the camera and offline voice</li></ul></div>
+  </div>
+  <p>Subscriptions are billed monthly through Google Play. Cancel any time in Google Play; the plan stays active until the end of the paid period.</p>
+  <h2>Support</h2>
+  <p>For any problem, question or suggestion, email us:</p>
+  <p class="email"><code>nk.pro.ai@gmail.com</code><button class="copy" type="button" data-copy="nk.pro.ai@gmail.com">Copy</button></p>
+  <p>Include your phone model, the version number from Settings → About, and what happened. We reply within 3 working days.</p>
+  <h2>Manage your subscription</h2>
+  <ol class="steps">
+    <li><span>Open the Google Play Store and tap your profile picture.</span></li>
+    <li><span>Choose Payments &amp; subscriptions → Subscriptions.</span></li>
+    <li><span>Choose JARVIS AI Pro, then Cancel subscription or Change.</span></li>
+  </ol>
+  <h2>Important pages</h2>
+  <ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="delete-account.html">Delete your account and data</a></li></ul>
+</section>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.getAttribute('data-copy'), label = b.textContent;
+    var done = function () { b.textContent = b.closest('[dir="rtl"]') ? 'تم النسخ' : 'Copied'; setTimeout(function () { b.textContent = label }, 1600) };
+    try {
+      navigator.clipboard.writeText(t).then(done, function () { select(b) });
+    } catch (e) { select(b) }
+  });
+});
+function select(b) { var r = document.createRange(); r.selectNodeContents(b.previousElementSibling); var s = getSelection(); s.removeAllRanges(); s.addRange(r) }
+</script>
+</body>
+</html>

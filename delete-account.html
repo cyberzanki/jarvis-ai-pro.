@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>JARVIS AI Pro Account Deletion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column; Arabic first (right to left), English below; numbered steps because the order matters. */
+:root {
+  --bg: #f6f8fb; --surface: #ffffff; --fg: #142033; --muted: #55637a; --line: #dbe2ec;
+  --accent: #0b7fa6; --accent-soft: #e3f3f8; --warn: #9a5b00; --warn-soft: #fdf1dc;
+  --ar: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --en: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b1220; --surface: #111a2b; --fg: #e6edf7; --muted: #9aa8bf; --line: #223049;
+  --accent: #4cc3e8; --accent-soft: #12283a; --warn: #f0b45a; --warn-soft: #2b2112; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0b1220; --surface: #111a2b; --fg: #e6edf7; --muted: #9aa8bf; --line: #223049;
+  --accent: #4cc3e8; --accent-soft: #12283a; --warn: #f0b45a; --warn-soft: #2b2112; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font: 16px/1.75 var(--en); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px }
+.wrap { max-width: 760px; margin: 0 auto }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 28px 20px; border-bottom: 1px solid var(--line) }
+.brand { display: flex; align-items: center; gap: 12px }
+.mark { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 40%, var(--accent) 0 18%, transparent 19%), radial-gradient(circle at 65% 40%, var(--accent) 0 18%, transparent 19%), #0d1626; border: 2px solid var(--accent) }
+.brand b { display: block; font-size: 17px; letter-spacing: .02em }
+.brand span { color: var(--muted); font-size: 13px }
+nav { display: flex; gap: 8px }
+nav a { color: var(--accent); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: 14px; background: var(--surface) }
+nav a:focus-visible, .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+section { padding-block: 32px 8px }
+section[dir="rtl"] { font-family: var(--ar) }
+h1 { font-size: 30px; line-height: 1.25; margin: 0 0 6px; text-wrap: balance }
+h2 { font-size: 19px; margin: 30px 0 8px; text-wrap: balance }
+p, li { max-width: 68ch }
+.meta { color: var(--muted); font-size: 14px; margin: 0 0 18px }
+ol.steps { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; counter-reset: s }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; max-width: none }
+ol.steps li::before { content: counter(s); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-family: var(--en) }
+ol.steps li > span { min-width: 0 }
+ul { padding-inline-start: 22px; margin: 8px 0 }
+li { margin-block: 6px }
+.warn { background: var(--warn-soft); color: var(--fg); border-inline-start: 4px solid var(--warn); border-radius: 8px; padding: 12px 16px; margin: 16px 0 }
+.warn b { color: var(--warn) }
+.email { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; direction: ltr }
+.email code { font-family: var(--mono); font-size: 15px; user-select: all }
+.copy { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 8px; padding: 3px 10px; cursor: pointer }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 12px 0 }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; min-width: 0 }
+.box h3 { margin: 0 0 4px; font-size: 15px }
+.box ul { margin: 0 }
+hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0 0 }
+@media (max-width: 480px) { h1 { font-size: 25px } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+<header>
+  <div class="brand"><div class="mark" aria-hidden="true"></div><div><b>JARVIS AI Pro</b><span>Naif Alzanki · Kuwait</span></div></div>
+  <nav aria-label="Pages"><a href="index.html">الرئيسية</a><a href="#ar">العربية</a><a href="#en">English</a></nav>
+</header>
+
+<section id="ar" dir="rtl" lang="ar">
+  <h1>حذف حسابك في JARVIS AI Pro</h1>
+  <p class="meta">تطبيق JARVIS AI Pro من تطوير نايف الزنكي · آخر تحديث: 30 نوفمبر 2026</p>
+
+  <h2>الطريقة الأولى: من داخل التطبيق (فوري)</h2>
+  <ol class="steps">
+    <li><span>افتح التطبيق وسجّل الدخول.</span></li>
+    <li><span>افتح القائمة الجانبية ☰، واضغط على اسمك في أعلاها لتفتح صفحة الحساب.</span></li>
+    <li><span>اضغط «حذف الحساب نهائياً» ثم أكّد.</span></li>
+  </ol>
+  <p>يُحذف حسابك وبياناته من الخادم فوراً، وتُمسح بيانات التطبيق من جوالك.</p>
+
+  <h2>الطريقة الثانية: بالإيميل</h2>
+  <p>إذا لم تعد تستطيع الدخول للتطبيق، أرسل من نفس الإيميل المسجّل في حسابك رسالة بعنوان «حذف حساب JARVIS» إلى:</p>
+  <p class="email"><code>nk.pro.ai@gmail.com</code><button class="copy" type="button" data-copy="nk.pro.ai@gmail.com">نسخ</button></p>
+  <p>نحذف الحساب خلال 7 أيام، ونرد عليك بالتأكيد. نطلب الإرسال من الإيميل المسجّل حتى لا يحذف أحد حساب غيره.</p>
+
+  <div class="warn"><b>الاشتراك لا يُلغى تلقائياً.</b> إذا كان عندك اشتراك مدفوع، ألغه أولاً من Google Play: متجر Play ← صورتك ← الدفعات والاشتراكات ← الاشتراكات ← JARVIS AI Pro ← إلغاء.</div>
+
+  <h2>ما الذي يُحذف وما الذي يبقى</h2>
+  <div class="cols">
+    <div class="box"><h3>يُحذف نهائياً</h3><ul>
+      <li>الحساب: الإيميل والاسم وكلمة السر المشفّرة</li>
+      <li>الخطة وتواريخ التجربة والاشتراك</li>
+      <li>عدّاد الرسائل والتوكنات وسجل طلبات JARVIS Cloud</li>
+      <li>سجل الاشتراك المحفوظ عندنا</li>
+      <li>بيانات التطبيق على جوالك (عند الحذف من التطبيق)</li>
+    </ul></div>
+    <div class="box"><h3>لا يُحذف من عندنا</h3><ul>
+      <li>سجلات الشراء الخاصة بـ Google Play، تحتفظ بها Google حسب سياستها</li>
+      <li>ما أُرسل سابقاً لمزود ذكاء اصطناعي، يخضع لسياسة ذلك المزود</li>
+      <li>النسخ الاحتياطية التي حفظتها أنت بنفسك خارج التطبيق</li>
+    </ul></div>
+  </div>
+  <p>لا نحتفظ بأي نسخة من بيانات الحساب بعد حذفه. لا نخزّن نص رسائلك على الخادم أصلاً.</p>
+</section>
+
+<hr>
+
+<section id="en" dir="ltr" lang="en">
+  <h1>Delete your JARVIS AI Pro account</h1>
+  <p class="meta">JARVIS AI Pro, developed by Naif Alzanki · Last updated: 30 November 2026</p>
+
+  <h2>Option 1: in the app (immediate)</h2>
+  <ol class="steps">
+    <li><span>Open the app and sign in.</span></li>
+    <li><span>Open the side menu ☰ and tap your name at the top to open your account page.</span></li>
+    <li><span>Tap "Delete account permanently", then confirm.</span></li>
+  </ol>
+  <p>Your account and its data are removed from the server right away, and the app's data is erased from your phone.</p>
+
+  <h2>Option 2: by email</h2>
+  <p>If you can no longer sign in, send an email titled "Delete JARVIS account" from the address registered on your account to:</p>
+  <p class="email"><code>nk.pro.ai@gmail.com</code><button class="copy" type="button" data-copy="nk.pro.ai@gmail.com">Copy</button></p>
+  <p>We delete the account within 7 days and reply to confirm. We ask you to write from the registered address so that no one can delete someone else's account.</p>
+
+  <div class="warn"><b>Your subscription is not cancelled automatically.</b> If you have a paid plan, cancel it first in Google Play: Play Store → your profile picture → Payments &amp; subscriptions → Subscriptions → JARVIS AI Pro → Cancel.</div>
+
+  <h2>What is deleted and what remains</h2>
+  <div class="cols">
+    <div class="box"><h3>Deleted permanently</h3><ul>
+      <li>The account: email, name and hashed password</li>
+      <li>Your plan, trial and subscription dates</li>
+      <li>Your message and token counts and JARVIS Cloud request log</li>
+      <li>The subscription record we keep</li>
+      <li>The app's data on your phone (when you delete in the app)</li>
+    </ul></div>
+    <div class="box"><h3>Not deleted by us</h3><ul>
+      <li>Google Play's own purchase records, kept by Google under its policy</li>
+      <li>Anything already sent to an AI provider, covered by that provider's policy</li>
+      <li>Backups you saved yourself outside the app</li>
+    </ul></div>
+  </div>
+  <p>We keep no copy of account data after deletion. We never store the text of your messages on the server.</p>
+</section>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.getAttribute('data-copy'), label = b.textContent;
+    var done = function () { b.textContent = b.closest('[dir="rtl"]') ? 'تم النسخ' : 'Copied'; setTimeout(function () { b.textContent = label }, 1600) };
+    try {
+      navigator.clipboard.writeText(t).then(done, function () { select(b) });
+    } catch (e) { select(b) }
+  });
+});
+function select(b) { var r = document.createRange(); r.selectNodeContents(b.previousElementSibling); var s = getSelection(); s.removeAllRanges(); s.addRange(r) }
+</script>
+
+</body>
+</html>
